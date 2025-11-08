@@ -1,0 +1,294 @@
+<!-- <!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@3.0.0/dist/flowbite.min.css" rel="stylesheet" />
+  </head>
+  <body >
+ <main class="p-4">
+   
+    <button onclick="showpopup()" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded ">Upload File</button>
+   
+    <div class="pop hidden fixed top-0 left-0 h-screen w-screen flex items-center justify-center">
+        <form action="/upload-file" method="post" enctype="multipart/form-data">
+<div class="flex items-center justify-center w-96">
+    <label for="dropzone-file" class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-700 hover:bg-gray-100 dark:border-gray-600 dark:hover:border-gray-500 dark:hover:bg-gray-600">
+        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+            <svg class="w-8 h-8 mb-4 text-gray-500 dark:text-gray-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 16">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"/>
+            </svg>
+            <p class="mb-2 text-sm text-gray-500 dark:text-gray-400"><span class="font-semibold">Click to upload</span> or drag and drop</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">SVG, PNG, JPG or GIF (MAX. 800x400px)</p>
+        </div>
+        <input id="dropzone-file" name="file" type="file" class="hidden" />
+    </label>
+</div> 
+<button class="m-7 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Upload File</button>
+</form>
+<button onclick="hidepopup()" class="absolute top-4 right-4 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded ">Close</button>
+
+    </div>
+    <div class="files mt-3 flex flex-col gap-2">
+        <%files.forEach((file)=>{%>
+            <div class="p-2 cursor-pointer rounded-md bg-gray-300 flex justify-between">
+                <h1><%=file.originalname%></h1>  
+                <a href="/download/<%=file.path%>" download="<%=file.originalname%>" class="bg-blue-300 p-2 rounded">Download</a>
+            </div>
+        <%})%>
+    </div>
+</main>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.0.0/dist/flowbite.min.js"></script>
+    <script>
+        function showpopup(){
+            document.querySelector('.pop').style.display = 'flex';
+        };
+        function hidepopup(){
+            console.log('hide');
+            document.querySelector('.pop').style.display = 'none';
+        }
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@3.0.0/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <title>File Drive</title>
+  </head>
+  <body class="bg-gray-100">
+    <main class="p-4 max-w-6xl mx-auto">
+      <!-- Header Section -->
+      <div class="flex justify-between items-center mb-8">
+        <h1 class="text-2xl font-bold text-gray-800">My Files</h1>
+        <button
+          onclick="showPopup()"
+          class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded flex items-center gap-2"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+          </svg>
+          Upload File
+        </button>
+      </div>
+
+      <!-- Files Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <% if (files && files.length > 0) { %>
+          <% files.forEach(function(file) { %>
+            <div class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow">
+              <div class="flex items-center justify-between">
+                <div class="flex-1 min-w-0">
+                  <h3 class="text-sm font-medium text-gray-900 truncate" title="<%= file.originalname %>">
+                    <%= file.originalname %>
+                  </h3>
+                  <p class="text-xs text-gray-500 mt-1">
+                    <%= new Date(file.createdAt).toLocaleDateString() %>
+                  </p>
+                </div>
+                <button 
+                  onclick="downloadFile('<%= file.key %>', '<%= file.originalname %>')"
+                  class="ml-4 bg-blue-50 hover:bg-blue-100 text-blue-600 px-3 py-1 rounded-md text-sm font-medium flex items-center gap-1"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  Download
+                </button>
+              </div>
+            </div>
+          <% }); %>
+        <% } else { %>
+          <div class="col-span-full text-center py-12 bg-gray-50 rounded-lg">
+            <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            <h3 class="mt-2 text-sm font-medium text-gray-900">No files</h3>
+            <p class="mt-1 text-sm text-gray-500">Get started by uploading a file</p>
+          </div>
+        <% } %>
+      </div>
+
+      <!-- Upload Popup -->
+      <div
+        class="pop hidden fixed top-0 left-0 h-screen w-screen bg-black bg-opacity-40 flex items-center justify-center"
+      >
+        <div class="relative bg-white rounded-lg shadow-lg p-6">
+          <div class="flex flex-col items-center">
+            <div class="flex items-center justify-center w-96">
+              <label
+                for="fileInput"
+                class="flex flex-col items-center justify-center w-full h-64 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100"
+              >
+                <div
+                  class="flex flex-col items-center justify-center pt-5 pb-6"
+                >
+                  <svg
+                    class="w-8 h-8 mb-4 text-gray-500"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 20 16"
+                  >
+                    <path
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M13 13h3a3 3 0 0 0 0-6h-.025A5.56 5.56 0 0 0 16 6.5 5.5 5.5 0 0 0 5.207 5.021C5.137 5.017 5.071 5 5 5a4 4 0 0 0 0 8h2.167M10 15V6m0 0L8 8m2-2 2 2"
+                    />
+                  </svg>
+                  <p class="mb-2 text-sm text-gray-500">
+                    <span class="font-semibold">Click to upload</span> or drag
+                    and drop
+                  </p>
+                  <p class="text-xs text-gray-500">PNG, JPG, GIF, PDF, etc.</p>
+                </div>
+                <input id="fileInput" type="file" class="hidden" />
+              </label>
+            </div>
+            <button
+              id="uploadBtn"
+              class="m-7 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded"
+            >
+              Upload File
+            </button>
+          </div>
+
+          <button
+            onclick="hidePopup()"
+            class="absolute top-4 right-4 bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      // Show/Hide Popup
+      function showPopup() {
+        document.querySelector(".pop").style.display = "flex";
+      }
+      function hidePopup() {
+        document.querySelector(".pop").style.display = "none";
+      }
+
+      // Presigned URL Upload Logic
+      document.getElementById("uploadBtn").addEventListener("click", async () => {
+        const file = document.getElementById("fileInput").files[0];
+        if (!file) {
+          alert("Please select a file first!");
+          return;
+        }
+
+        try {
+          // Step 1: Request presigned URL
+          const res = await fetch("/upload-url", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              filename: file.name,
+              contentType: file.type,
+            }),
+          });
+         
+          if (!res.ok) {
+            const error = await res.text();
+            throw new Error(`Failed to get upload URL: ${error}`);
+          }
+
+          const { uploadUrl, fileKey } = await res.json();
+          
+
+          // Step 2: Upload directly to S3
+          console.log("Step 2: Uploading to S3...");
+          const uploadRes = await fetch(uploadUrl, {
+            method: "PUT",
+            headers: { "Content-Type": file.type },
+            body: file,
+          });
+
+          if (!uploadRes.ok) {
+            throw new Error(`Failed to upload to S3: ${uploadRes.statusText}`);
+          }
+
+          // Step 3: Notify backend about successful upload
+          console.log("Step 3: Marking upload as complete...");
+          const markRes = await fetch("/mark-uploaded", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fileKey }),
+          });
+
+          if (!markRes.ok) {
+            throw new Error(`Failed to mark upload as complete: ${markRes.statusText}`);
+          }
+
+          alert("✅ File uploaded successfully!");
+          hidePopup();
+          // Reload the page to show new file
+          window.location.reload();
+        } catch (err) {
+          console.error(err);
+          alert("❌ Upload failed. Check console for details.");
+        }
+      });
+
+      // Download function
+      async function downloadFile(fileKey, originalName) {
+        try {
+          const res = await fetch(`/download/${fileKey}`);
+          
+          if (!res.ok) {
+            const errorText = await res.text();
+            throw new Error(`Download failed: ${res.status} ${errorText}`);
+          }
+          
+          const data = await res.json();
+         
+          
+          if (!data.downloadUrl) {
+            throw new Error('No download URL in response');
+          }
+          
+          
+          
+          // Fetch the file content using the presigned URL
+          const fileResponse = await fetch(data.downloadUrl);
+          if (!fileResponse.ok) throw new Error('Failed to fetch file content');
+          
+          // Get the blob from the response
+          const blob = await fileResponse.blob();
+          
+          // Create a URL for the blob
+          const blobUrl = window.URL.createObjectURL(blob);
+          
+          // Create a temporary link to trigger the download
+          const link = document.createElement('a');
+          link.href = blobUrl;
+          link.download = originalName; // Force download with original filename
+          console.log('Starting download with filename:', originalName);
+          document.body.appendChild(link);
+          link.click();
+          
+          // Clean up
+          document.body.removeChild(link);
+          window.URL.revokeObjectURL(blobUrl);
+          
+          console.log('Download initiated successfully');
+        } catch (error) {
+          console.error('Download error:', error);
+          alert('Failed to download file. Check browser console for details.');
+        }
+      }
+    </script>
+  </body>
+</html>
